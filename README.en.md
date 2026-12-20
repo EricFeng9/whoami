@@ -275,3 +275,9 @@ To try it out, start a new chat without sharing the repository link. Ask about s
 **5. How do I save files to Google Drive?**
 
 Connect **Google Drive** and give your agent permission to read and write files. Attach a file and say, “Save the original to my Google Drive and add a link to my notes about this.” Other agents with access to the same Who-am-I repository and the file can use that link to retrieve it later.
+
+## License
+
+Who-am-I uses the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/EricFeng9/whoami/blob/main/LICENSE). It grants no rights to Anthropic or the other parties listed in Section 2. Independent users can choose their own AI tools for purposes unrelated to Anthropic.
+
+Please keep the `LICENSE` file when copying or distributing the framework.

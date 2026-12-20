@@ -272,3 +272,9 @@ System Prompt（系统提示词）是 AI 在对话开始前就收到的指令。
 **5. 如何把文件存到 Google Drive？**
 
 连接 **Google Drive**，允许 Agent 读写文件。把文件发给它，告诉它「把原件存到我的 Google Drive，链接记在这件事的笔记里」。以后说起这件事，接入同一份 Who-am-I 且能访问这份文件的 Agent 就能找到原件。
+
+## 许可协议
+
+Who-am-I 采用 [MIT + NO CLAUDE（MITNC-1.0）](https://github.com/EricFeng9/whoami/blob/main/LICENSE)。协议不向 Anthropic 及第 2 条列出的其他主体授予使用权。独立用户为与 Anthropic 无关的目的使用本框架时，仍可自行选择 AI 工具。
+
+复制或分发框架时，请保留 `LICENSE` 文件。
