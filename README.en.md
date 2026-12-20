@@ -38,6 +38,33 @@ You open the note about Mom’s birthday and change her gift from tea to sneaker
   <img alt="You change tea to sneakers in the birthday note. Your agent mentions the new shoes in the card without needing a hint." src="assets/demos/en/03-edit-yourself-gift.gif">
 </picture>
 
+### 4. Save an invoice to Google Drive for your expense report
+
+After a work trip, ask your agent to save the hotel invoice to Google Drive. A few days later, ask another agent, “What did I pay for the hotel in Hangzhou? Can I get the invoice too?” It follows the link in your Who-am-I trip notes and gives you the total and the original PDF.
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/en/small-04-drive-invoice.gif">
+  <img alt="One agent saves the hotel invoice in Google Drive and links it to the Hangzhou trip. Another retrieves the PDF and finds the total of ¥680." src="assets/demos/en/04-drive-invoice.gif">
+</picture>
+
+### 5. Keep your calendar in sync when plans change
+
+Set Google Calendar as your main calendar and let your agent sync confirmed plans. Tell it, “Badminton at South Hall this Wednesday, 7–9 PM.” The game appears on your calendar. If you move it to 8 PM, tell your agent and it shifts the same event an hour later.
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/en/small-05-calendar-badminton.gif">
+  <img alt="The agent adds badminton to Google Calendar for Wednesday from 7 to 9 PM, then moves the same event to 8–10 PM." src="assets/demos/en/05-calendar-badminton.gif">
+</picture>
+
+### 6. Turn an interview email into a calendar event and a reminder
+
+An interview invitation lands in Gmail. You ask, “Check the interview email, put it on my calendar and remind me 30 minutes before.” Your agent schedules the interview for Friday at 3 PM and sets a 2:30 PM reminder to bring your portfolio.
+
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/demos/en/small-06-gmail-interview.gif">
+  <img alt="The agent reads the Gmail invitation, adds Friday’s 3–3:30 PM interview to Google Calendar and sets a 2:30 PM reminder to bring a portfolio." src="assets/demos/en/06-gmail-interview.gif">
+</picture>
+
 <p align="center">⭐ If you find Who-am-I useful, give it a <strong>Star</strong> on GitHub.</p>
 
 ## Quick start
@@ -244,3 +271,7 @@ Find the paragraph that starts with “My Who-am-I repository is at…” in the
 ![The ChatGPT custom instructions editor with the large box above Nickname and the Save button in the top right highlighted.](assets/faq/chatgpt-instructions-editor.png)
 
 To try it out, start a new chat without sharing the repository link. Ask about something you saved earlier and see if ChatGPT can find the original note.
+
+**5. How do I save files to Google Drive?**
+
+Connect **Google Drive** and give your agent permission to read and write files. Attach a file and say, “Save the original to my Google Drive and add a link to my notes about this.” Other agents with access to the same Who-am-I repository and the file can use that link to retrieve it later.
