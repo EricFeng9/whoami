@@ -171,16 +171,22 @@ Buying boxes, canceling internet service and booking movers can each be finished
 
 Both Todo and Done link to the original record. When the movers confirm, the link moves to this year’s Done list. The full history stays in the note.
 
-### Finding the original note
+### Finding a note from different starting points
 
-After a few years, your repository might hold thousands of notes. When you ask what to cook on Saturday, your agent starts at `INDEX.md`, opens the experiences index and follows the “Dinner with friends” link to your plans.
+Your library starts with two lists, Todo and Done. Your agent creates topics as you go. Ask what you need for Saturday’s dinner and it can look under “Friends” or “Cooking”. Both links open the same note, so you only have to correct a guest’s dietary preference once.
 
 <picture>
   <source media="(max-width: 680px)" srcset="assets/diagrams/en/small-lookup.svg">
-  <img width="100%" src="assets/diagrams/en/lookup.svg" alt="Your agent follows INDEX.md to indexes/experiences.md and opens events/dinner.md to check the dinner guests’ dietary restrictions.">
+  <img width="100%" src="assets/diagrams/en/lookup.svg" alt="In this example, Friends and Cooking both lead to the same dinner note. The agent checks who avoids spice and who eats vegetarian food.">
 </picture>
 
-Ask what’s left to do before the move and your agent checks your to-do list. Ask how you felt on moving day and it opens that day’s journal entry. **The index points to the right note. The note holds the details.**
+`INDEX.md` lists your topics. Each topic links to the original notes that belong there, and each note lists its topics in `indexes`. This lets your agent spot a missing link. Larger topics can have subtopics.
+
+Ask what’s left to do before the move and your agent checks Todo. Ask how you felt on moving day and it opens that day’s journal directly. Journal entries link back to the things you wrote about.
+
+### Keeping your library in order
+
+Say **“Check my Who-am-I library”** for a read-only report. Say **“Organize my Who-am-I library”** to have your agent fill in missing links and look for topics you missed. You can limit this to one project or area. Your agent reports what changed and asks before merging or deleting anything.
 
 ### Manual edits and syncing
 
@@ -212,6 +218,8 @@ Your agent shows you what will change. Once you approve, it backs up and upgrade
 | --- | --- |
 | Create your first profile | Draft a profile using only facts I’ve shared. Show it to me first. |
 | Look back on the month | Look through this month’s journal. What’s been keeping me busy? |
+| Check a topic | Check whether any of my research notes are missing from my topics. Show me the results first. |
+| Organize a topic | Organize my research notes and fill in missing links. |
 | Set a reminder | Remind me to buy groceries at 5 p.m. on Saturday. |
 | Cancel a reminder | I’ve done the shopping. Cancel the reminder. |
 

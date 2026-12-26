@@ -2,6 +2,13 @@
 
 供 Agent 按[升级规则](rules/upgrade.md)比对 [VERSION](VERSION) 与公开模板。下列路径指向各版本涉及的规则和入口。
 
+## 0.1.0-beta.8
+
+- 新库只预置 Todo、Done。主题按实际内容建立，可分级。日记按日期直达。[总目录](INDEX.md)保留固定入口和各人的主题表。
+- [索引规则](rules/indexes.md)让原文以 `indexes` 记录主题归属，维护同一份原文的多个入口。新旧记录可以共存。
+- [自检](rules/checkup.md)只读，[整理](rules/maintenance.md)可按授权补齐引用和分类。可选[本地检查工具](tools/check_indexes.py)只查结构，日常使用无需运行。
+- [旧库升级](rules/upgrade.md)保留已有主题、自定义入口、记录、绑定与授权。更新中英文使用说明与查找示意图。
+
 ## 0.1.0-beta.7
 
 - [记录规则](rules/records.md)明确新建元事件默认直接放在 `events/` 根目录，保留框架预设和本人指定的路径。已有记录继续在原路径更新，升级无需搬移文件。
