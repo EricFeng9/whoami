@@ -2,6 +2,13 @@
 
 供 Agent 按[升级规则](rules/upgrade.md)比对 [VERSION](VERSION) 与公开模板。下列路径指向各版本涉及的规则和入口。
 
+## 0.1.0-beta.7
+
+- [记录规则](rules/records.md)明确新建元事件默认直接放在 `events/` 根目录，保留框架预设和本人指定的路径。已有记录继续在原路径更新，升级无需搬移文件。
+- 通过 `type`、`tags` 和索引分类。多个索引可以指向同一份原文。
+- [初始化](rules/onboarding.md)和[升级](rules/upgrade.md)会核对框架 [LICENSE](LICENSE)。升级时缺少许可须先确认，已有不同许可时保留原件并询问本人。
+- [中文说明](README.md)和[英文说明](README.en.md)新增原件归档、日历调整和邮件提醒演示。
+
 ## 0.1.0-beta.6
 
 - [公开模板](https://github.com/EricFeng9/whoami)改名为 `whoami`。中英文快速开始、[初始化](rules/onboarding.md)和[检查更新](rules/upgrade.md)统一使用新地址。
