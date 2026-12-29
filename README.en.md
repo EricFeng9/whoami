@@ -286,6 +286,6 @@ Connect **Google Drive** and give your agent permission to read and write files.
 
 ## License
 
-Who-am-I uses the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/EricFeng9/whoami/blob/main/LICENSE). It grants no rights to Anthropic or the other parties listed in Section 2. Independent users can choose their own AI tools for purposes unrelated to Anthropic.
+Who-am-I uses the [MIT + No Capture License (MITNC-1.1)](https://github.com/EricFeng9/whoami/blob/main/LICENSE) published by [The Shop](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) (`LicenseRef-MITNC-1.1`). This is a source-available license. See Section 2 for exclusions and restrictions.
 
 Please keep the `LICENSE` file when copying or distributing the framework.
