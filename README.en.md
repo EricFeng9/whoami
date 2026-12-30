@@ -210,7 +210,7 @@ using rules/upgrade.md in this template.
 https://github.com/EricFeng9/whoami
 ```
 
-Your agent shows you what will change. Once you approve, it backs up and upgrades the repository, keeping your notes and custom rules.
+Your agent shows you what will change. Once you approve, it backs up and upgrades the repository, keeping your notes and custom rules. If the new structure affects existing content, you can approve automatic reorganization, suggest a different plan, or defer migration.
 
 ## Help
 
@@ -283,6 +283,8 @@ To try it out, start a new chat without sharing the repository link. Ask about s
 **5. How do I save files to Google Drive?**
 
 Connect **Google Drive** and give your agent permission to read and write files. Attach a file and say, “Save the original to my Google Drive and add a link to my notes about this.” Other agents with access to the same Who-am-I repository and the file can use that link to retrieve it later.
+
+If all you remember is the year or the name of a document, browse the [file index](indexes/documents.md) in your library to find the original and its related notes.
 
 ## License
 

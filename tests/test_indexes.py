@@ -18,9 +18,10 @@ class IndexTests(unittest.TestCase):
         self.root = Path(tmp.name)
         (self.root / "journal").mkdir()
         (self.root / "events").mkdir()
-        self.put("INDEX.md", "[Todo](indexes/todo.md) [Done](indexes/done.md)\n")
+        self.put("INDEX.md", "[Todo](indexes/todo.md) [Done](indexes/done.md) [Files](indexes/documents.md)\n")
         self.put("indexes/todo.md", "# Todo\n")
         self.put("indexes/done.md", "# Done\n")
+        self.put("indexes/documents.md", "# Files\n")
 
     def put(self, path, text, append=False):
         f = self.root / path
@@ -215,11 +216,61 @@ class IndexTests(unittest.TestCase):
         self.clean()
 
     def test_no_topics_in_new_library(self):
-        self.assertEqual({p.name for p in (ROOT / "indexes").iterdir()}, {"todo.md", "done.md"})
+        self.assertEqual({p.name for p in (ROOT / "indexes").iterdir()}, {"todo.md", "done.md", "documents.md"})
+        self.assertFalse((ROOT / "events/documents.md").exists())
 
-    def test_unrelated_attachments_do_not_trigger(self):
-        self.event("indexes: [work]\nattachments:\n  - id: receipt\n    status: verified")
+    def test_documents_fixed(self):
+        self.put("INDEX.md", "[Todo](indexes/todo.md) [Done](indexes/done.md)\n")
+        self.assertEqual(self.findings(), ["missing-fixed-link"])
+        (self.root / "indexes/documents.md").unlink()
+        self.assertIn("missing-list", self.findings())
+
+    def test_documents_not_a_topic(self):
+        self.event("indexes: [documents]")
+        self.add("indexes/documents.md", "[entry](../events/a.md)")
+        self.assertIn("invalid-topic-id", self.findings())
+        self.assertIn("needs-topic", self.findings())
+
+    def test_attachment_coverage_and_nested_fields(self):
+        self.event("indexes: [work]\nattachments: # note\n  # files\n  - id: a\n    status: verified\n  - id: b")
         self.topic()
+        self.add("indexes/documents.md", "`[example](../events/a.md)`\n")
+        self.assertEqual(self.findings(), ["missing-attachment-entry"])
+        self.add("indexes/documents.md", "[group](../events/a.md)\n")
+        self.clean()
+        self.add("indexes/documents.md", "[receipt](../events/a.md#receipt)\n")
+        self.clean()
+
+    def test_attachment_lists(self):
+        self.topic()
+        for value in ("[]", "[ ] # empty", "null", "~", "\n# empty", ""):
+            with self.subTest(value=value):
+                self.event(f"attachments: {value}\nindexes: [work]")
+                self.clean()
+        for value in ("[{id: test}]", "\n- id: receipt", "\n  -\n    id: receipt"):
+            with self.subTest(value=value):
+                self.event(f"attachments: {value}\nindexes: [work]")
+                self.assertEqual(self.findings(), ["missing-attachment-entry"])
+
+    def test_document_pages_must_be_reachable(self):
+        self.topic()
+        self.event("indexes: [work]\nattachments: [{id: paper}]")
+        self.put("indexes/documents/research.md", "[entry](../../events/a.md) [back](../documents.md)")
+        self.assertCountEqual(self.findings(), ["unreachable-document-page", "missing-attachment-entry"])
+        self.add("indexes/documents.md", "[papers](documents/research.md)")
+        self.clean()
+
+    def test_document_file_links(self):
+        self.add("indexes/documents.md", "[pdf](../documents/报告%20A.pdf) [cloud](<https://example.org/a>)")
+        self.assertEqual(self.findings(), ["broken-link"])
+        self.put("documents/报告 A.pdf", "fixture")
+        self.clean()
+        self.add("indexes/documents.md", "[unsafe](../../outside.pdf)")
+        self.assertEqual(self.findings(), ["unsafe-link"])
+
+    def test_legacy_registry(self):
+        self.put("events/documents.md", "---\nid: documents\ntype: attachment_registry\n---\n[files](../indexes/documents.md)")
+        self.add("indexes/documents.md", "[old](../events/documents.md#section)")
         self.clean()
 
     def test_nonsensical_path(self):

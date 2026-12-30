@@ -9,7 +9,7 @@
 | 个人档案 | [核心个人资料](events/profile.md) |
 | 受托跟进的事务 | [Todo](indexes/todo.md) 和 [按完结年份查 Done](indexes/done.md) |
 | 日记 | [按日期打开](journal/) `journal/YYYY/MM/YYYY-MM-DD.md` |
-| 附件 | [原件入口](events/documents.md)，详情在所属元事件的 `attachments` |
+| 附件 | [原件索引](indexes/documents.md)，详情在所属元事件的 `attachments` |
 | 主日历 | [日历设置](events/personal/calendar-settings.md)，安排在所属元事件的 `schedule` |
 
 ## 主题索引
